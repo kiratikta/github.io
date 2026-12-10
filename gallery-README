@@ -1,0 +1,57 @@
+# Bibek's Gallery
+
+A photo and video gallery website with a sidebar and a separate page for each album. Only the owner can upload, because uploading requires write access to this GitHub repository (your GitHub login is the credential).
+
+## One-time setup (about 5 minutes, all in the browser)
+
+1. Sign in at https://github.com (create a free account if you don't have one).
+2. Create a new repository: click the **+** (top right) > **New repository**.
+   - Name: `gallery`
+   - Set it to **Public** (GitHub Pages is free only for public repos; the gallery is view-only for visitors anyway).
+   - Click **Create repository**.
+3. On the new repo page, click **uploading an existing file**.
+4. Drag ALL the files and folders from this project into the page (including the hidden `.github` folder, it powers auto-updates), then click **Commit changes**.
+5. Turn on the website: go to **Settings** > **Pages** > under "Build and deployment" choose **Deploy from a branch**, pick branch **main** and folder **/ (root)**, then **Save**.
+6. Wait 1-2 minutes. Your site is live at: `https://YOUR-USERNAME.github.io/gallery/`
+
+## Albums
+
+- Every folder inside `media/` is an album. The folder name becomes the album name in the sidebar (`family-trip` shows as "Family Trip").
+- Make a new album: in the repo, open `media/`, **Add file** > **Create new file**, and type `media/your-album-name/photo.jpg` when uploading, or upload files into a new folder from your computer with GitHub Desktop.
+- Each album gets its own page and its own link, for example `https://YOUR-USERNAME.github.io/gallery/#/album/family-trip`. The sidebar lists all albums plus "All photos".
+- Sample albums `travel` and `everyday` are placeholders; delete them once you add your own.
+
+## Uploading photos and videos (owner only)
+
+- On your live site, click **Upload (owner only)**, or open your repo on GitHub and go into the `media` folder > **Add file** > **Upload files**.
+- To add to an album, upload into that album's folder inside `media/`.
+- You must be signed into YOUR GitHub account. Anyone else who clicks the button gets a GitHub error page, because only you have write access.
+- A GitHub Action runs automatically, updates the album list, and your new items appear on the site within about a minute.
+- Web upload allows up to 25 MB per file. For bigger video files use the GitHub Desktop app or `git` from a computer.
+- Keep the repo under about 1 GB total for good performance.
+
+## Deleting items or albums
+
+In the repo on GitHub, open the file or folder in `media/` and delete it (**...** menu > **Delete file**). The gallery updates automatically.
+
+## Your Facebook and Instagram links
+
+The sidebar shows Facebook and Instagram icons once you paste your links in:
+1. In the repo, open `app.js` and click the pencil (Edit).
+2. At the very top, paste your URLs between the quotes for `facebook` and `instagram`.
+3. Commit. The icons appear in the sidebar within a minute.
+Leave one blank and its icon stays hidden. You can also just send the links to Instinct and it will update the file for you.
+
+## Customizing
+
+- Site title: edit the `<h1>` in `index.html`.
+- Colors and layout: edit `style.css` (the page background color is the first `background:` rule).
+- Photos or videos loose in `media/` (not in a folder) appear under an album called "Misc".
+
+## If the .github folder will not drag in
+
+Some computers hide folders starting with a dot. If the .github folder does not upload: in the repo click **Add file** > **Create new file**, type `.github/workflows/update-gallery.yml` as the name, paste in the contents of the update-gallery.yml file, and commit.
+
+## How the security works
+
+There is no password to leak or forget. Viewing the gallery is public. Uploading means changing this repository, and GitHub only lets you (the account owner) do that after you sign in to GitHub. Never give anyone collaborator access to this repo unless you want them to be able to upload too.

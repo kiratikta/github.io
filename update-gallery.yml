@@ -1,0 +1,54 @@
+name: Update gallery manifest
+on:
+  push:
+    branches: [main]
+    paths: ['media/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate manifest and config
+        run: |
+          python3 - <<'PY'
+          import json, os
+          imgs = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif', '.bmp'}
+          vids = {'.mp4', '.webm', '.mov', '.m4v', '.ogv'}
+          albums = []
+          root_items = []
+          for entry in sorted(os.listdir('media')):
+              path = os.path.join('media', entry)
+              if os.path.isdir(path):
+                  items = []
+                  for f in sorted(os.listdir(path)):
+                      ext = os.path.splitext(f)[1].lower()
+                      kind = 'image' if ext in imgs else 'video' if ext in vids else None
+                      if kind:
+                          items.append({'file': 'media/%s/%s' % (entry, f), 'kind': kind, 'name': f})
+                  if items:
+                      albums.append({'slug': entry, 'items': items})
+              else:
+                  ext = os.path.splitext(entry)[1].lower()
+                  kind = 'image' if ext in imgs else 'video' if ext in vids else None
+                  if kind:
+                      root_items.append({'file': 'media/%s' % entry, 'kind': kind, 'name': entry})
+          if root_items:
+              albums.insert(0, {'slug': 'misc', 'items': root_items})
+          with open('manifest.json', 'w') as fh:
+              json.dump({'albums': albums}, fh, indent=2)
+          full = os.environ.get('GITHUB_REPOSITORY', '/')
+          owner, _, repo = full.partition('/')
+          with open('config.json', 'w') as fh:
+              json.dump({'owner': owner, 'repo': repo}, fh, indent=2)
+          print('albums:', len(albums))
+          PY
+      - name: Commit manifest
+        run: |
+          git config user.name "gallery-bot"
+          git config user.email "actions@github.com"
+          git add manifest.json config.json
+          git commit -m "Update gallery manifest" || echo "No changes"
+          git push
